@@ -250,3 +250,12 @@ GoogleService-Info.plist
 google-services.json
 # Plugins (already resolved through pubspec.yaml)
 .flutter-plugins
+# Lab directories (excluding specific ones)
+**/lab*/.dart_tool/
+**/lab*/build/
+**/lab*/.packages
+**/lab*/pubspec.lock
+**/lab*/.flutter-plugins
+**/lab*/.flutter-plugins-dependencies
+**/lab*/.metadata
+**/lab*/PAM/build/
