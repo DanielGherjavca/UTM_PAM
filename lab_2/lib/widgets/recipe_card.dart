@@ -106,14 +106,14 @@ class RecipeCard extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.08),
+                        color: Colors.black.withValues(alpha: 0.08),
                         blurRadius: 20,
                         offset: const Offset(0, 12),
                       ),
                     ],
                   ),
                   child: ClipOval(
-                    child: Image.asset(data.imageAsset, fit: BoxFit.cover),
+                    child: _buildRecipeImage(data.image),
                   ),
                 ),
               ),
@@ -156,4 +156,11 @@ class RecipeCard extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildRecipeImage(String path) {
+  if (path.startsWith('http')) {
+    return Image.network(path, fit: BoxFit.cover);
+  }
+  return Image.asset(path, fit: BoxFit.cover);
 }

@@ -2,8 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:lab_2/constants/app_colors.dart';
-import 'package:lab_2/data/sample_recipes.dart';
 import 'package:lab_2/models/featured_recipe.dart';
+
+const _fallbackRecipe = FeaturedRecipe(
+  title: 'Classic Greek Salad',
+  minutes: 15,
+  rating: 4.5,
+  image: 'assets/images/clasic-greek-salat.png',
+  category: 'Italian',
+);
 
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key});
@@ -14,7 +21,7 @@ class DetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)?.settings.arguments;
     final FeaturedRecipe recipe =
-        args is FeaturedRecipe ? args : featuredRecipes.first;
+        args is FeaturedRecipe ? args : _fallbackRecipe;
 
     const authorName = 'Laura Wilson';
     const authorLocation = 'Lagos, Nigeria';
@@ -210,8 +217,6 @@ class DetailPage extends StatelessWidget {
                           indicatorPadding:
                               const EdgeInsets.symmetric(horizontal: 4),
                           labelPadding: EdgeInsets.zero,
-                          overlayColor:
-                              MaterialStateProperty.all(Colors.transparent),
                           labelStyle: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
                             fontSize: 13,
@@ -315,11 +320,10 @@ class _HeaderCard extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(28),
-          child: Image.asset(
-            recipe.imageAsset,
+          child: _buildDetailImage(
+            recipe.image,
             height: 190,
             width: double.infinity,
-            fit: BoxFit.cover,
           ),
         ),
         Positioned(
@@ -354,7 +358,7 @@ class _HeaderCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.85),
+              color: Colors.white.withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(18),
             ),
             child: Row(
@@ -379,6 +383,18 @@ class _HeaderCard extends StatelessWidget {
       ],
     );
   }
+}
+
+Widget _buildDetailImage(
+  String path, {
+  double? height,
+  double? width,
+  BoxFit fit = BoxFit.cover,
+}) {
+  if (path.startsWith('http')) {
+    return Image.network(path, height: height, width: width, fit: fit);
+  }
+  return Image.asset(path, height: height, width: width, fit: fit);
 }
 
 class _Ingredient {
@@ -475,7 +491,7 @@ class _StepTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
@@ -488,7 +504,7 @@ class _StepTile extends StatelessWidget {
             height: 36,
             width: 36,
             decoration: BoxDecoration(
-              color: accentColor.withOpacity(0.15),
+              color: accentColor.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12),
             ),
             alignment: Alignment.center,

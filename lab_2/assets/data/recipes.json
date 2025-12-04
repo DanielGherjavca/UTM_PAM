@@ -1,0 +1,74 @@
+{
+  "user": {
+    "name": "Inochentii Igorevici",
+    "greeting": "What are you cooking today?",
+    "avatar": "assets/images/Avatar.png"
+  },
+  "filters": {
+    "search_placeholder": "Search recipe",
+    "categories": ["All", "Indian", "Italian", "Asian", "Chinese"]
+  },
+  "recipes": [
+    {
+      "title": "Classic Greek Salad",
+      "minutes": 15,
+      "rating": 4.5,
+      "image": "assets/images/clasic-greek-salat.png",
+      "category": "Italian"
+    },
+    {
+      "title": "Crunchy Nut Coleslaw",
+      "minutes": 10,
+      "rating": 3.5,
+      "image": "assets/images/crunky-nut.png",
+      "category": "Asian"
+    },
+    {
+      "title": "Shrimp & Chicken Jambalaya",
+      "minutes": 10,
+      "rating": 3.0,
+      "image": "assets/images/Shrimp Chicken Andouille Sausage Jambalaya.png",
+      "category": "Chinese"
+    },
+    {
+      "title": "Barbecue Chicken Jollof Rice",
+      "minutes": 10,
+      "rating": 4.5,
+      "image": "assets/images/Barbecue Chicken Jollof Rice.png",
+      "category": "Indian"
+    },
+    {
+      "title": "Portuguese Piri Piri Chicken",
+      "minutes": 10,
+      "rating": 4.5,
+      "image": "assets/images/Portuguese Piri Piri Chicken.png",
+      "category": "Asian"
+    }
+  ],
+  "new_recipes": [
+    {
+      "title": "Steak with tomato salsa",
+      "rating": 4.8,
+      "author": "James Milner",
+      "authorAvatar": "https://i.pravatar.cc/100?img=11",
+      "minutes": 20,
+      "image": "assets/images/buter.png"
+    },
+    {
+      "title": "Pilaf sweet peppers",
+      "rating": 4.6,
+      "author": "Laura Smith",
+      "authorAvatar": "https://i.pravatar.cc/100?img=12",
+      "minutes": 18,
+      "image": "assets/images/hotdog.png"
+    },
+    {
+      "title": "Jambalaya express",
+      "rating": 4.4,
+      "author": "Eric Wade",
+      "authorAvatar": "https://i.pravatar.cc/100?img=15",
+      "minutes": 22,
+      "image": "assets/images/omlette.png"
+    }
+  ]
+}

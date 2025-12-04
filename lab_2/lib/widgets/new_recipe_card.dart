@@ -23,7 +23,7 @@ class NewRecipeCard extends StatelessWidget {
           title: data.title,
           minutes: data.minutes,
           rating: data.rating,
-          imageAsset: data.imageAsset,
+          image: data.image,
           category: 'All',
         ),
       ),
@@ -45,7 +45,7 @@ class NewRecipeCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 18,
                         offset: const Offset(0, 10),
                       ),
@@ -129,14 +129,14 @@ class NewRecipeCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.12),
+                      color: Colors.black.withValues(alpha: 0.12),
                       blurRadius: 18,
                       offset: const Offset(0, 10),
                     ),
                   ],
                 ),
                 child: ClipOval(
-                  child: Image.asset(data.imageAsset, fit: BoxFit.cover),
+                  child: _buildQuickImage(data.image),
                 ),
               ),
             ),
@@ -145,4 +145,11 @@ class NewRecipeCard extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildQuickImage(String path) {
+  if (path.startsWith('http')) {
+    return Image.network(path, fit: BoxFit.cover);
+  }
+  return Image.asset(path, fit: BoxFit.cover);
 }
