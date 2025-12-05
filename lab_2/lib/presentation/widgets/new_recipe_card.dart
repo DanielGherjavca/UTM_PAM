@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:lab_2/models/featured_recipe.dart';
-import 'package:lab_2/models/quick_recipe.dart';
-import 'package:lab_2/screens/detail/detail_page.dart';
+import 'package:lab_2/domain/entities/featured_recipe.dart';
+import 'package:lab_2/domain/entities/quick_recipe.dart';
+import 'package:lab_2/presentation/screens/detail/detail_page.dart';
 
 class NewRecipeCard extends StatelessWidget {
   const NewRecipeCard({super.key, required this.data});

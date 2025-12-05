@@ -1,22 +1,22 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
-import 'package:lab_2/data/recipe_repository.dart';
-import 'package:lab_2/models/featured_recipe.dart';
-import 'package:lab_2/models/quick_recipe.dart';
+import 'package:lab_2/domain/entities/featured_recipe.dart';
+import 'package:lab_2/domain/entities/quick_recipe.dart';
+import 'package:lab_2/domain/usecases/get_recipe_feed.dart';
 
 part 'recipe_event.dart';
 part 'recipe_state.dart';
 
 class RecipeBloc extends Bloc<RecipeEvent, RecipeState> {
-  RecipeBloc({required RecipeRepository repository})
-      : _repository = repository,
+  RecipeBloc({required GetRecipeFeed getRecipeFeed})
+      : _getRecipeFeed = getRecipeFeed,
         super(const RecipeState()) {
     on<RecipeRequested>(_onRecipeRequested);
     on<RecipeCategorySelected>(_onCategorySelected);
   }
 
-  final RecipeRepository _repository;
+  final GetRecipeFeed _getRecipeFeed;
 
   Future<void> _onRecipeRequested(
     RecipeRequested event,
@@ -27,18 +27,17 @@ class RecipeBloc extends Bloc<RecipeEvent, RecipeState> {
       resetErrorMessage: true,
     ));
     try {
-      final data = await _repository.loadRecipes();
+      final data = await _getRecipeFeed();
       emit(
         state.copyWith(
           status: RecipeStatus.success,
           categories: data.categories,
           featured: data.featured,
           quick: data.quick,
-          selectedCategory: data.selectedCategory ??
-              (data.categories.isNotEmpty ? data.categories.first : 'All'),
-          userName: data.userName,
-          userGreeting: data.userGreeting,
-          avatarPath: data.userAvatar,
+          selectedCategory: data.selectedCategory,
+          userName: data.user.name,
+          userGreeting: data.user.greeting,
+          avatarPath: data.user.avatar,
           searchPlaceholder: data.searchPlaceholder,
           resetErrorMessage: true,
         ),

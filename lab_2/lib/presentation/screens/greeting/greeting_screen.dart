@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:lab_2/bloc/recipe/recipe_bloc.dart';
-import 'package:lab_2/constants/app_colors.dart';
-import 'package:lab_2/widgets/new_recipe_card.dart';
-import 'package:lab_2/widgets/recipe_card.dart';
+import 'package:lab_2/presentation/bloc/recipe/recipe_bloc.dart';
+import 'package:lab_2/presentation/constants/app_colors.dart';
+import 'package:lab_2/presentation/widgets/new_recipe_card.dart';
+import 'package:lab_2/presentation/widgets/recipe_card.dart';
 
 class GreetingScreen extends StatelessWidget {
   const GreetingScreen({super.key});
